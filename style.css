@@ -575,7 +575,7 @@ audio {
     outline: none;
     font-size: 14px;
     background: #fff;
-    resize: vertical; /* 세로 크기 조절 허용 */
+    resize: vertical; /* 세로 크기 조절 허용  */
     line-height: 1.6;
     transition: all 0.2s ease;
     -webkit-appearance: none;
