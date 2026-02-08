@@ -1,0 +1,963 @@
+/* 1. 모든 요소 공통 및 폰트 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+button, input, textarea, select {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: inherit;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #fdfdf5;
+    color: #000;
+    line-height: 1.5;
+    padding: 40px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    word-break: keep-all;
+}
+
+/* 2. 헤더 및 네비게이션 
+.header-wrapper {
+    display: flex;
+    position: relative;
+    margin-bottom: 30px;
+    justify-content: center;
+    align-items: center;
+}
+*/
+.container {
+    width:100%
+}
+.header-container{
+    padding:18px;
+}
+/* 3. 헤더 레이아웃 수정 */
+.header-wrapper {
+    display: flex;
+    align-items: center;    /* 수직 중앙 정렬 */
+    justify-content: center; /* 제목(있을 경우) 중앙 정렬 */
+    position: relative;     /* 버튼 배치의 기준점 */
+    width: 100%;
+    min-height: 40px;       /* 버튼 높이에 맞춘 최소 높이 */
+    margin-bottom: 30px;
+}
+
+h1 { font-size: 1.8em; color: #000; text-align: center; margin: 0; }
+
+
+
+/* 3. 컨테이너 공통 스타일 */
+#registContainer, .list-container {
+    background: transparent; /* 배경색은 내부 wrapper나 필요 시 적용 */
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 4. 등록(Input) 영역 스타일 */
+.regist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.regist-header .section-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    border-left: 0px solid #ffd700;
+    padding-left: 10px;
+}
+
+#regist {
+    padding: 10px 24px;
+    background-color: #ffd700;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.input-row { display: flex; flex-direction: column; gap: 15px; }
+.field-group { display: flex; align-items: center; gap: 12px; width: 100%; }
+.field-label { width: 45px; font-size: 14px; font-weight: bold; flex-shrink: 0; }
+
+input[type="text"] {
+    flex: 1; padding: 9px; border: 1px solid #eee8aa;
+    border-radius: 8px; outline: none; font-size: 14px; background: #fff;
+}
+
+.file-upload-wrapper {
+    display: flex; flex: 1; align-items: center;
+    background-color: #fff; padding: 9px;
+    border-radius: 8px; border: 1px solid #eee8aa;
+}
+
+.file-select-btn {
+    padding: 9px 15px; background-color: #fff9c4;
+    border: 1px solid #eee8aa; border-radius: 6px;
+    font-size: 13px; font-weight: bold; cursor: pointer; margin-right: 0px;
+}
+
+.file-name {
+    font-size: 13px; font-weight: bold; 
+}
+
+/* 5. 목록(List) 헤더 및 검색바 (Sticky) */
+.list-header { 
+    position: sticky;
+    top: -24px;
+    background: #fdfdf5; /* 바디 배경과 동일하게 하여 겹침 방지 */
+    z-index: 100;
+    padding-bottom: 0px; 
+    margin-bottom: 0px;
+}
+
+#searchContainer { display: flex; gap: 8px; }
+#searchContainer input { 
+    flex: 1; padding: 12px 15px; border: 1px solid #eee8aa; 
+    border-radius: 8px; outline: none; background: #fff;
+}
+
+/* 6. 목록 스크롤 및 플로팅 버튼 */
+.list-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#list { 
+    max-height: 70vh; 
+    overflow-y: auto; 
+    padding-right: 8px;
+}
+
+#list::-webkit-scrollbar { width: 6px; }
+#list::-webkit-scrollbar-thumb { 
+    background: rgba(255, 215, 0, 0.4);
+    border-radius: 10px;
+    background-clip: padding-box; 
+    border-top: 10px solid transparent; 
+    border-bottom: 40px solid transparent;
+}
+
+.floating-add-btn {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    width: 50px;
+    height: 50px;
+    background-color: #ffd700;
+    border: none;
+    border-radius: 50%;
+    color: #000;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 101;
+    transition: transform 0.2s;
+}
+
+/* 7. 오디오 카드 (목록 깨짐 방지 - 핵심 수정본) */
+.audio-card { 
+    padding: 20px 12px; 
+    border-bottom: 1px solid #fff9c4; 
+    cursor: pointer; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px;
+    width: 100%;
+    position: relative; 
+}
+
+/* detail.html 내의 audio-card 간격 조정 */
+.detail-wrapper .audio-card {
+    border-bottom: none;
+    padding: 5px 15px 25px 15px;
+}
+
+.list-wrapper.audio-card:hover{
+    background-color: #fff;
+}
+
+.title { 
+    font-weight: 700; 
+    color: #000; 
+    font-size: 13px; 
+    display: block; /* 깨짐 방지 */
+    width: 100%;
+    word-break: break-all;
+    white-space: normal;
+}
+
+.audio-card .desc { 
+    color: #777; 
+    font-size: 13px; 
+    display: block; /* 깨짐 방지 */
+    width: 100%;
+    word-break: break-all;
+    white-space: normal;
+}
+
+.audio-card .date { font-size: 11px; color: #999; margin-top: 2px; }
+
+/* 8. 상세 페이지 플레이어 및 컨트롤 */
+.player-container {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    border: 0px solid #eee8aa;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+}
+
+audio {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 0px;
+}
+
+.control-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* 공통 캡슐형 버튼 */
+.bookmark-delete-btn, .copy-btn, .add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: rgba(255, 215, 0, 0);
+    border: 0px solid #eee8aa;
+    border-radius: 20px;
+    color: #000;
+    font-weight: 700;
+    padding: 0px 0px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+
+/* 북마크 전용 삭제 버튼 */
+.bookmark-delete-btn {
+    display: flex;
+    color: #888; /* 평소엔 연하게 */
+    cursor: pointer;
+}
+
+.bookmark-delete-btn:hover{
+    /*background-color: rgba(255, 0, 0, 0.3);*/
+    color:red;
+    transform: translateY(-1px);
+}
+
+
+.bookmark-delete-btn .material-symbols-outlined {
+    font-size: 16px;
+}
+
+/* 공통 캡슐형 버튼 */
+.skip-btn, .download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: rgba(255, 215, 0, 0.1);
+    border: 1px solid #eee8aa;
+    border-radius: 20px;
+    color: #000;
+    font-weight: 700;
+    padding: 8px 14px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.copy-btn:hover, .add-btn:hover, .skip-btn:hover {
+    background-color: #ffd700;
+    transform: translateY(-1px);
+}
+
+.bookmark-title {
+    display: flex;         /* 아이콘과 텍스트를 가로로 배치 */
+    align-items: center;   /* 세로 중앙 정렬 */
+    gap: 8px;              /* 아이콘과 텍스트 사이 간격 */
+    justify-content: space-between; /* 양 끝으로 벌리기 */
+    padding: 15px 20px;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    border-top: 1px solid #eee8aa;
+}
+
+/* 버튼들을 묶어서 오른쪽으로 배치하고 싶을 때 */
+.button-group {
+    display: flex;
+    gap: 8px; /* 버튼 사이 간격 */
+}
+
+/* 아이콘 스타일 (SVG나 이모지 등) */
+.bookmark-title i, 
+.bookmark-title svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;        /* 아이콘 크기 고정 */
+    color: #ffd700;        /* 아이콘 색상을 포인트 컬러로 설정 */
+}
+
+/* 타임태그와 메모를 감싸는 행: 세로 배치로 변경 */
+.bookmark-row {
+    display: flex;
+    flex-direction: column; /* 나란히 있지 않고 위아래로 배치 */
+    align-items: flex-start; /* 왼쪽 정렬 */
+    gap: 8px;
+    width: 100%;
+}
+.time-tag {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    color: #000;
+    
+    /* 텍스트 아래에 형광펜을 칠한 듯한 효과 */
+    /* box-shadow: inset 0 -6px 0 #fff9c4;  */
+    transition: all 0.2s ease;
+}
+
+.time-tag:hover {
+    box-shadow: inset 0 -12px 0 #ffd700; /* 호버 시 선이 두꺼워짐 */
+    color: #000;
+}
+
+/* 새로 추가된 textarea 디자인 */
+.memo-area {
+    width: 100%;
+    min-height: 30px; /* 기본 높이 설정 */
+    padding: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #eee8aa;
+    border-radius: 10px;
+    outline: none;
+    resize: none; /* 사용자가 수동으로 크기 조절 못하게 (깔끔함 유지) */
+    transition: border-color 0.3s, box-shadow 0.3s;
+    -webkit-appearance: none; /* iOS 둥근 테두리 방지 */
+}
+
+.memo-area:focus {
+    border-color: #ffd700;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.1);
+}
+
+.memo-area::placeholder {
+    color: #ccc;
+    font-style: italic;
+}
+.memo-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #eee8aa;
+    padding: 5px 8px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.memo-input:focus { border-bottom-color: #ffd700; }
+
+/* 10. 로딩 애니메이션 */
+.loading-wrapper {
+    display: none; /* 기본은 숨김 */
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 0;
+}
+/* 보여줘야 할 때만 이 클래스를 추가 */
+.loading-wrapper.active {
+    display: flex;
+}
+.hide{
+    display:none !important;
+}
+
+.spinner {
+    width: 40px; height: 40px;
+    border: 4px solid rgba(255, 215, 0, 0.2);
+    border-top: 4px solid #ffd700;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.loading-text { font-size: 13px; color: #777; padding-top:20px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* 전체 화면 덮개 */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.7); /* 하얀색, 70% 불투명 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* 다른 모든 요소보다 위에 표시 */
+    
+    /* 기본적으로는 숨겨둠 */
+    
+}
+
+/* 보여줄 때 사용할 클래스 */
+.loading-overlay.active {
+    display: flex;
+}
+/* 기존 스피너 스타일 유지 (혹은 추가) */
+.loading-overlay .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid rgba(255, 215, 0, 0.2);
+    border-top: 4px solid #ffd700;
+    border-radius: 50%;
+    animation: spin2 1s linear infinite;
+}
+
+@keyframes spin2 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-overlay .loading-text {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+.loading-overlay .loading-wrapper {
+    display: flex; /* 기본은 숨김 */
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 0;
+    padding-bottom: 60vh;
+}
+
+
+/* 📱 반응형 최적화 */
+@media (max-width: 600px) {
+    body { padding: 20px 10px; }
+    #registContainer, .list-container{ padding: 18px; }
+    .regist-header { flex-direction: column; gap: 10px; }
+    #regist { width: 100%; height: 45px; }
+}
+
+/* 뒤로가기 버튼 위치 고정 */
+.back-btn {
+    position: absolute;     /* 부모(header-wrapper) 기준 절대 위치 */
+    left: 0;                /* 왼쪽 끝에 밀착 */
+    top: 50%;               /* 부모 높이의 절반 위치 */
+    transform: translateY(-50%); /* 버튼 자체 높이만큼 보정하여 정중앙 배치 */
+    
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 215, 0, 0);
+   /* border: 1px solid #eee8aa; */
+
+    border-radius: 20px;
+    /*padding: 6px 12px;*/
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.back-btn:hover {
+    background-color: #ffd700;
+    border-color: #ffc400;
+    transform: translateY(-50%) scale(1.1); /* 호버 시에도 중앙 유지하며 확대 */
+}
+
+/* SVG 아이콘 간격 (필요시) */
+.back-btn svg {
+    display: block;
+}
+
+/*
+.back-btn {
+    position: absolute;
+    left: 0;
+    z-index: 10;
+}
+*/
+/* 삭제 버튼 스타일 */
+.delete-btn {
+    position: absolute;
+    top: 8px;       /* 상단 여백 줄임 */
+    right: 8px;     /* 우측 여백 줄임 */
+    width: 22px;    /* 버튼 전체 너비 축소 */
+    height: 22px;   /* 버튼 전체 높이 축소 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 215, 0, 0); /* 배경색 더 투명하게 */
+    border: 0px solid #eee8aa;
+    border-radius: 50px; /* 크기에 맞춰 곡률 조절 */
+    color: #888;    /* 평소엔 눈에 덜 띄는 회색으로 */
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    color: red;    /* 호버 시에만 검은색으로 강조 */
+    transform: scale(1.2);
+}
+
+.top-right-logout-btn:hover {
+    color: red;    /* 호버 시에만 검은색으로 강조 */
+    transform: scale(1.1);
+}
+
+.delete-btn .material-symbols-outlined {
+    font-size: 14px; /* 아이콘 크기 축소 (기존 18px -> 14px) */
+    font-weight: normal;
+}
+
+.bookmark-title .material-symbols-outlined {
+    font-size: 18px; /* 아이콘 크기 축소 (기존 18px -> 14px) */
+    font-weight: normal;
+}
+
+.top-right-logout-btn .material-symbols-outlined {
+    font-size: 20px; /* 아이콘 크기 축소 (기존 18px -> 14px) */
+    font-weight: normal;
+}
+
+/* 4. 등록(Input) 영역 스타일 - Textarea 전용 디자인 추가 */
+
+.content-textarea {
+    flex: 1;
+    min-height: 120px; /* 충분한 입력 공간 확보 */
+    padding: 12px;
+    border: 1px solid #eee8aa;
+    border-radius: 12px; /* 기존 디자인보다 살짝 더 둥글게 하여 부드러운 느낌 */
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+    resize: vertical; /* 세로 크기 조절 허용 */
+    line-height: 1.6;
+    transition: all 0.2s ease;
+    -webkit-appearance: none;
+}
+
+/* 포커스 시 테두리 강조 (기존 input focus 디자인 유지) */
+.content-textarea:focus {
+    border-color: #ffd700;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.1);
+}
+
+.content-textarea::placeholder {
+    color: #ccc;
+    font-style: italic;
+}
+
+/* field-group 내의 라벨 정렬 보정 */
+.field-group {
+    display: flex;
+    align-items: center; /* 기본은 중앙 */
+    gap: 12px;
+    width: 100%;
+}
+
+/* textarea가 포함된 그룹은 라벨을 상단에 고정 */
+.field-group:has(textarea) {
+    align-items: flex-start;
+}
+
+/* 파일 업로드 드롭존 디자인 */
+.field-group-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.upload-drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background-color: #ffffff;
+    border: 2px dashed #eee8aa; /* 기존 포인트 컬러 활용 */
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.upload-drop-zone:hover {
+    background-color: #fffdec;
+    border-color: #ffd700;
+}
+
+.upload-icon {
+    font-size: 40px;
+    color: #ffd700;
+    margin-bottom: 12px;
+}
+
+.upload-text strong {
+    display: block;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+
+.upload-text p {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 15px;
+}
+
+/* 캡슐형 선택 칩 */
+.select-chip {
+    padding: 6px 18px;
+    background-color: rgba(255, 215, 0, 0.1);
+    border: 1px solid #eee8aa;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 설명창 textarea 높이 조절 */
+.content-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 1px solid #eee8aa;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+    resize: none;
+}
+
+/* 상단 고정 전체 박스 */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    background-color: #fdfdf5; /* 바디 배경색과 일치 */
+    z-index: 1000;
+    /* 하단에 살짝 그림자를 주어 리스트와 구분감 형성 */
+}
+
+/* 9. 북마크 영역 */
+.bookmark-container {
+    margin-top: 25px;
+    padding: 10px 5px 100px 5px; /* 하단 여백 충분히 */
+    background-color: #fdfdf5;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+/* 플레이어 컨테이너 여백 조정 */
+.player-container {
+    padding: 10px 20px;
+    box-shadow: none; /* 헤더 전체에 그림자가 있으므로 개별 그림자 제거 */
+}
+
+/* 북마크 개별 아이템 박스 */
+.bookmark-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 1px 15px;
+    border-radius: 12px;
+}
+
+/* 첫 번째 줄: 시간(좌) / 삭제버튼(우) */
+.bookmark-top-row {
+    display: flex;
+    justify-content: space-between; /* 좌우 끝으로 밀기 */
+    align-items: center;
+    width: 100%;
+}
+
+/* 두 번째 줄: 메모장 */
+.bookmark-bottom-row {
+    width: 100%;
+}
+
+/* 북마크 행 레이아웃 */
+.bookmark-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    width: 100%;
+}
+
+.top-right-logout-btn {
+    position: fixed; /* 화면에 고정 */
+    top: 20px;       /* 상단 여백 */
+    right: 20px;     /* 우측 여백 */
+    z-index: 1000;   /* 다른 요소보다 위에 오도록 */
+    
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0px 0px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
+}
+
+.floating-add-btn {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    width: 40px;
+    height: 40px;
+    background-color: #ffd700;
+    border: none;
+    border-radius: 50%;
+    color: #000;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 101;
+    transition: transform 0.2s;
+}
+
+
+:root {
+    --primary-blue: #7FB5FF;
+    --bg-gradient: linear-gradient(180deg, #E8D5F5 0%, #FFFFFF 50%, #D8E9F9 100%);
+    --text-main: #000000;
+    --text-sub: #8E8E93;
+  }
+  
+  .player-card {
+    width: 100%;
+    text-align: center;
+    padding: 30px 20px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+  }
+  
+  /* 앨범 커버 스타일 */
+  .cover-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    background-color: #10234E; /* 이미지 로딩 전 배경색 */
+  }
+  
+  .player-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  /* 텍스트 스타일 */
+  .player-info {
+    margin-bottom: 25px;
+  }
+  
+  .player-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+  }
+  
+  .player-author {
+    font-size: 16px;
+    color: var(--text-sub);
+    margin: 0;
+  }
+  
+  /* 프로그레스 바 커스텀 */
+  .progress-area {
+    margin-bottom: 20px;
+  }
+  
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    -webkit-appearance: none;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 2px;
+    outline: none;
+  }
+  
+  /* 슬라이더 손잡이 */
+  .progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--primary-blue);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(127, 181, 255, 0.5);
+  }
+  
+  .time-stamps {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 10px;
+  }
+  
+  /* 컨트롤러 스타일 */
+  .player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+  }
+  
+  .control-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1C1C1E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  
+  .skip-btn svg {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .play-pause-btn {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-blue);
+    border-radius: 50%;
+    box-shadow: 0 10px 20px rgba(127, 181, 255, 0.4);
+    transition: transform 0.2s ease;
+  }
+  
+  .play-pause-btn:active {
+    transform: scale(0.95);
+  }
+  
+  .play-pause-btn svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+}
+
+/* 로고 영역 */
+.logo-section { margin-bottom: 60px; }
+.logo-section h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: #111;
+}
+.logo-section h1 span { color: #6366F1; }
+.logo-section p {
+    color: #6B7280;
+    font-size: 0.95rem;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* 버튼 스타일 */
+.btn-group { display: flex; flex-direction: column; gap: 12px; }
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.btn:active { transform: scale(0.98); }
+
+/* 카카오 버튼 */
+.btn-kakao {
+    background-color: #FEE500;
+    color: #191919;
+}
+
+.btn-kakao:hover { background-color: #FDD835; }
+
+/* 게스트 버튼 */
+.btn-guest {
+    background-color: #FFFFFF;
+    color: #4B5563;
+    border: 1px solid #E5E7EB;
+}
+.btn-guest:hover { background-color: #F3F4F6; }
+
+/* 푸터 */
+.footer {
+    margin-top: 80px;
+    font-size: 0.75rem;
+    color: #9CA3AF;
+    line-height: 1.6;
+}
+.footer span { text-decoration: underline; cursor: pointer; }
+
+/* 카카오 아이콘 (간단한 SVG) */
+.kakao-icon { width: 20px; height: 20px; }

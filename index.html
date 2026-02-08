@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오오 oo - 로그인</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo-section">
+            <h1>오오</h1>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-kakao" onclick="loginWithKakao()">
+                <svg class="kakao-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c-4.97 0-9 3.185-9 7.115 0 2.558 1.712 4.8 4.346 6.09l-.843 3.09c-.06.22.078.452.3.52.07.02.143.02.214 0l3.633-2.42c.44.06.892.094 1.35.094 4.97 0 9-3.18 9-7.115S16.97 3 12 3z"/>
+                </svg>
+                카카오 로그인
+            </button>
+
+            <button class="btn btn-guest" onclick="startAsGuest()">
+                계정 없이 시작하기
+            </button>
+        </div>
+
+        <div class="footer">
+            로그인 시 오오의 <span>이용약관</span> 및<br>
+            <span>개인정보 처리방침</span>에 동의하게 됩니다.
+        </div>
+    </div>
+
+    <script>
+        function loginWithKakao(){
+            // 변수 지정
+            const clientId = "777ab0d010ca2a746b1ea9b306a45bd4";               
+            const redirectUri = `http://127.0.0.1:5500/redirect.html`;
+            const scopeParam = "";               
+
+            // 카카오 API 호출 서버 주소
+            const apiHost = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}`
+    
+            // 지정된 method, uri, param, header 값을 사용해 카카오 API 서버로 HTTP 요청 전송
+            window.location.href = apiHost;
+        }
+
+        function startAsGuest() {
+            alert('게스트 모드로 시작합니다.');
+        }
+    </script>
+</body>
